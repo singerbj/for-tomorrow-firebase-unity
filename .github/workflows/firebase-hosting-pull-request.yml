@@ -8,9 +8,10 @@ on:
       - master
 jobs:
   build_and_preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v2
+      - run: npm install -g yarn # ubuntu-slim has no global yarn
       
       - name: Get Yarn cache directory
         id: yarn-cache-dir-path
